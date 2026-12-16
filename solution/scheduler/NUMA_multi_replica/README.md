@@ -66,7 +66,6 @@ export OMP_NUM_THREADS=1
 
 ```bash
 cd /path/to/application/bin
-source /path/to/env_script.sh
 ./app_numa_replica.sh ./application_binary ./env_script.sh
 ```
 
