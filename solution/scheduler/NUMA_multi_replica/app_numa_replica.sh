@@ -26,8 +26,8 @@ usage() {
     exit 0
 }
 
-# -h 参数触发帮助
-if [[ "$1" == "-h" ]]; then
+# -h 或 --help 参数触发帮助
+if [[ "$1" == "-h" || "$1" == "--help" ]]; then
     usage
 fi
 
@@ -164,6 +164,7 @@ echo "[INFO] 目录权限校验通过"
 # 加载环境变量脚本
 if [ -n "$ENV_SCRIPT_PATH" ]; then
     echo "[INFO] 正在加载环境配置：$ENV_SCRIPT_PATH"
+    set --
     if ! source "$ENV_SCRIPT_PATH"; then
         echo "[ERROR] 环境脚本加载执行失败！"
         exit 1
@@ -175,7 +176,7 @@ fi
 
 # 校验依赖工具patchelf
 if ! command -v patchelf &> /dev/null; then
-    echo "[ERROR] 系统缺失patchelf工具，请执行 yum/dnf install patchelf 安装后重试"
+    echo "[ERROR] 系统缺失patchelf工具，请编译安装后重试"
     exit 1
 fi
 echo "[INFO] patchelf工具校验正常"
@@ -188,7 +189,7 @@ create_elf_and_libs_replicas "$APP_ELF_PATH"
 end_time=$(date +%s)
 elapsed_time=$((end_time - start_time))
 elapsed_minutes=$((elapsed_time / 60))
-elapsed_seconds=$((elapsed_time % 60))
+elapsed_seconds=$((elapsed_time % 60)) 
 
 #=========================================================================================
 # 任务收尾：结果汇总+空间耗时统计
